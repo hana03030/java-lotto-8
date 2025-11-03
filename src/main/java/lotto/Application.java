@@ -11,5 +11,7 @@ public class Application {
         int purchaseAmount = inputView.readPurchaseAmount(); // 구매 금액 입력
         List<Lotto> lottos = lottoMachine.generateLottos(purchaseAmount); // 로또 발행
         outputView.printLottos(lottos); // 발행 결과 출력
+
+        List<Integer> winningNumbers = inputView.readWinningNumbers(); // 당첨 번호 입력
     }
 }
