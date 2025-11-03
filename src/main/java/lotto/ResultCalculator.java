@@ -1,39 +1,43 @@
 package lotto;
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class ResultCalculator {
-    // 로또별 등수 카운트
-    public Map<Rank, Integer> calculateResults(List<Lotto> lottos, WinningNumbers winning) {
-        Map<Rank, Integer> results = new HashMap<>();
+    // Lotto 결과 계산
+    public Map<Rank, Integer> calculateResults(List<Lotto> lottos, WinningNumbers winningNumbers) {
+        Map<Rank, Integer> results = new EnumMap<>(Rank.class);
+
         for (Lotto lotto : lottos) {
-            Rank rank = getRank(lotto, winning);
+            Rank rank = calculateRank(lotto, winningNumbers);
             results.put(rank, results.getOrDefault(rank, 0) + 1);
         }
+
         return results;
     }
 
-    private Rank getRank(Lotto lotto, WinningNumbers winning) {
-        long matchCount = lotto.getNumbers().stream()
-                .filter(winning.getWinningNumbers()::contains)
-                .count();
-        boolean hasBonus = lotto.getNumbers().contains(winning.getBonusNumber());
-        return Rank.valueOf((int) matchCount, hasBonus);
-    }
-
-    // 수익률 계산 로직 추가
-    public double calculateProfitRate(Map<Rank, Integer> results, int purchaseAmount) {
-        long totalPrize = 0L;
-
-        for (Map.Entry<Rank, Integer> entry : results.entrySet()) {
-            Rank rank = entry.getKey();
-            int count = entry.getValue();
-            totalPrize += (long) rank.getPrize() * count; // 각 등수별 총 상금 누적
+    // 각 로또의 일치 개수 계산
+    private Rank calculateRank(Lotto lotto, WinningNumbers winningNumbers) {
+        int matchCount = 0;
+        for (int number : lotto.getNumbers()) {
+            if (winningNumbers.getWinningNumbers().contains(number)) {
+                matchCount++;
+            }
         }
 
+        boolean hasBonus = lotto.getNumbers().contains(winningNumbers.getBonusNumber());
+        return Rank.valueOf(matchCount, hasBonus);
+    }
+
+    // 수익률 계산 (소수점 첫째 자리까지 반올림)
+    public double calculateProfitRate(Map<Rank, Integer> results, int purchaseAmount) {
+        long totalPrize = results.entrySet().stream()
+                .mapToLong(entry -> (long) entry.getKey().getPrize() * entry.getValue())
+                .sum();
+
         double rate = (double) totalPrize / purchaseAmount * 100;
-        return Math.round(rate * 10.0) / 10.0; // 둘째 자리에서 반올림
+        return Math.round(rate * 10.0) / 10.0;
     }
 }
