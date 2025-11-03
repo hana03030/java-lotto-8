@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class InputView {
-
     private static final int LOTTO_PRICE = 1000;
 
     public int readPurchaseAmount() {
@@ -15,7 +14,7 @@ public class InputView {
         try {
             String input = Console.readLine().trim();
             int amount = Integer.parseInt(input);
-            validate(amount);
+            validatePurchaseAmount(amount);
             return amount;
         } catch (NumberFormatException e) {
             System.out.println("[ERROR] 숫자를 입력해야 합니다.");
@@ -26,7 +25,29 @@ public class InputView {
         }
     }
 
-    private void validate(int amount) {
+    public List<Integer> readWinningNumbers() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+        try {
+            String input = Console.readLine().trim();
+            return parseNumbers(input);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return readWinningNumbers();
+        }
+    }
+
+    public int readBonusNumber() {
+        System.out.println("보너스 번호를 입력해 주세요.");
+        try {
+            String input = Console.readLine().trim();
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            System.out.println("[ERROR] 숫자를 입력해야 합니다.");
+            return readBonusNumber();
+        }
+    }
+
+    private void validatePurchaseAmount(int amount) {
         if (amount <= 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 0원보다 커야 합니다.");
         }
@@ -35,63 +56,14 @@ public class InputView {
         }
     }
 
-    // 당첨 번호 입력
-    public List<Integer> readWinningNumbers() {
-        System.out.println("당첨 번호를 입력해 주세요.");
+    private List<Integer> parseNumbers(String input) {
         try {
-            String input = Console.readLine().trim();
-            List<Integer> numbers = Arrays.stream(input.split(","))
+            return Arrays.stream(input.split(","))
                     .map(String::trim)
                     .map(Integer::parseInt)
                     .collect(Collectors.toList());
-            validateWinningNumbers(numbers);
-            return numbers;
         } catch (NumberFormatException e) {
-            System.out.println("[ERROR] 숫자만 입력해야 합니다.");
-            return readWinningNumbers();
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return readWinningNumbers();
-        }
-    }
-
-    private void validateWinningNumbers(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
-        }
-        if (numbers.stream().distinct().count() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복될 수 없습니다.");
-        }
-        for (int num : numbers) {
-            if (num < 1 || num > 45) {
-                throw new IllegalArgumentException("[ERROR] 번호는 1~45 사이여야 합니다.");
-            }
-        }
-    }
-
-    // 보너스 번호 입력
-    public int readBonusNumber(List<Integer> winningNumbers) {
-        System.out.println("보너스 번호를 입력해 주세요.");
-        try {
-            String input = Console.readLine().trim();
-            int bonus = Integer.parseInt(input);
-            validateBonusNumber(bonus, winningNumbers);
-            return bonus;
-        } catch (NumberFormatException e) {
-            System.out.println("[ERROR] 숫자를 입력해야 합니다.");
-            return readBonusNumber(winningNumbers);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return readBonusNumber(winningNumbers);
-        }
-    }
-
-    private void validateBonusNumber(int bonus, List<Integer> winningNumbers) {
-        if (bonus < 1 || bonus > 45) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1~45 사이여야 합니다.");
-        }
-        if (winningNumbers.contains(bonus)) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+            throw new IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.");
         }
     }
 }

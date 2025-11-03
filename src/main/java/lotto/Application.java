@@ -15,7 +15,7 @@ public class Application {
         outputView.printLottos(lottos); // 발행 결과 출력
 
         List<Integer> winningNumbers = inputView.readWinningNumbers(); // 당첨 번호 입력
-        int bonusNumber = inputView.readBonusNumber(winningNumbers); // 보너스 번호 입력
+        int bonusNumber = inputView.readBonusNumber(); // 보너스 번호 입력
         WinningNumbers winning = new WinningNumbers(winningNumbers, bonusNumber); // 당첨 번호 객체 생성
 
         Map<Rank, Integer> results = calculator.calculateResults(lottos, winning); // 당첨 결과 계산
