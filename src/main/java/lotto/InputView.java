@@ -68,4 +68,30 @@ public class InputView {
             }
         }
     }
+
+    // 보너스 번호 입력
+    public int readBonusNumber(List<Integer> winningNumbers) {
+        System.out.println("보너스 번호를 입력해 주세요.");
+        try {
+            String input = Console.readLine().trim();
+            int bonus = Integer.parseInt(input);
+            validateBonusNumber(bonus, winningNumbers);
+            return bonus;
+        } catch (NumberFormatException e) {
+            System.out.println("[ERROR] 숫자를 입력해야 합니다.");
+            return readBonusNumber(winningNumbers);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return readBonusNumber(winningNumbers);
+        }
+    }
+
+    private void validateBonusNumber(int bonus, List<Integer> winningNumbers) {
+        if (bonus < 1 || bonus > 45) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1~45 사이여야 합니다.");
+        }
+        if (winningNumbers.contains(bonus)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
+    }
 }

@@ -13,5 +13,7 @@ public class Application {
         outputView.printLottos(lottos); // 발행 결과 출력
 
         List<Integer> winningNumbers = inputView.readWinningNumbers(); // 당첨 번호 입력
+        int bonusNumber = inputView.readBonusNumber(winningNumbers);
+        WinningNumbers winning = new WinningNumbers(winningNumbers, bonusNumber);
     }
 }
