@@ -32,5 +32,9 @@ public class Application {
                     String.format("%,d", rank.getPrize()),
                     results.getOrDefault(rank, 0));
         }
+
+        // 수익률 계산 및 출력
+        double profitRate = calculator.calculateProfitRate(results, purchaseAmount);
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", profitRate);
     }
 }

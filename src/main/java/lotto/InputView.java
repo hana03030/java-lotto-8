@@ -37,7 +37,7 @@ public class InputView {
 
     // 당첨 번호 입력
     public List<Integer> readWinningNumbers() {
-        System.out.println("당첨 번호를 입력해 주세요.");
+        System.out.println("\n당첨 번호를 입력해 주세요.");
         try {
             String input = Console.readLine().trim();
             List<Integer> numbers = Arrays.stream(input.split(","))
@@ -71,7 +71,7 @@ public class InputView {
 
     // 보너스 번호 입력
     public int readBonusNumber(List<Integer> winningNumbers) {
-        System.out.println("보너스 번호를 입력해 주세요.");
+        System.out.println("\n보너스 번호를 입력해 주세요.");
         try {
             String input = Console.readLine().trim();
             int bonus = Integer.parseInt(input);
