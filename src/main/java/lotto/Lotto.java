@@ -16,5 +16,8 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    // 로도 번호 리스트 반환
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
 }
