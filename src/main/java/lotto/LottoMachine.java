@@ -17,9 +17,6 @@ public class LottoMachine {
     //@return 발행된 Lotto 객체 리스트
     public List<Lotto> generateLottos(int purchaseAmount) {
         int count = calculateCount(purchaseAmount);
-        System.out.println("");
-        // 구매 가능한 로또 개수 계산
-        System.out.println(count + "개를 구매했습니다.");
 
         List<Lotto> lottos = new ArrayList<>(); // 발행된 로또를 저장할 리스트
         for (int i = 0; i < count; i++) {
